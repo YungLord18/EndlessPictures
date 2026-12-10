@@ -8,10 +8,10 @@
 import UIKit
 
 final class ProfileViewController: UIViewController {
-    @IBOutlet private var avatarImageView: UIImageView!
-    @IBOutlet private var nameLabel: UILabel!
-    @IBOutlet private var loginNameLabel: UILabel!
-    @IBOutlet private var descriptionLabel: UILabel!
+    //@IBOutlet private var avatarImageView: UIImageView!
+    //@IBOutlet private var nameLabel: UILabel!
+    //@IBOutlet private var loginNameLabel: UILabel!
+    //@IBOutlet private var descriptionLabel: UILabel!
     
     @IBOutlet private var logoutButton: UIButton!
     
@@ -25,8 +25,8 @@ final class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let profileImage = UIImage(systemName: "person.crop.circle.fill")
-        let imageView = UIImageView(image: profileImage)
+        //let profileImage = UIImage(systemName: "person.crop.circle.fill")
+        let imageView = UIImageView(image: UIImage(named: "avatarIcon"))
         imageView.tintColor = .ypGray
         imageView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(imageView)
@@ -41,6 +41,7 @@ final class ProfileViewController: UIViewController {
         let label = UILabel()
         label.text = "User name"
         label.textColor = .ypWhite
+        label.font = UIFont.systemFont(ofSize: 23, weight: .bold)
         label.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(label)
         
@@ -62,6 +63,31 @@ final class ProfileViewController: UIViewController {
         NSLayoutConstraint.activate([
             button.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
             button.centerYAnchor.constraint(equalTo: imageView.centerYAnchor)
+        ])
+        
+        let loginNameLabel = UILabel()
+        loginNameLabel.text = "@userName"
+        loginNameLabel.textColor = .ypGray
+        loginNameLabel.font = UIFont.systemFont(ofSize: 13, weight: .regular)
+        loginNameLabel.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(loginNameLabel)
+        
+        NSLayoutConstraint.activate([
+            loginNameLabel.leadingAnchor.constraint(equalTo: label.leadingAnchor),
+            loginNameLabel.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 20)
+        ])
+        
+        
+        let descriptionLabel = UILabel()
+        descriptionLabel.text = "Hello World!"
+        descriptionLabel.textColor = .ypWhite
+        descriptionLabel.font = UIFont.systemFont(ofSize: 13, weight: .regular)
+        descriptionLabel.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(descriptionLabel)
+        
+        NSLayoutConstraint.activate([
+            descriptionLabel.leadingAnchor.constraint(equalTo: loginNameLabel.leadingAnchor),
+            descriptionLabel.topAnchor.constraint(equalTo: loginNameLabel.bottomAnchor, constant: 20)
         ])
     }
 }
